@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Authorization received — Buried Bit</title>
+  <meta name="description" content="OAuth redirect page for the Buried Bit TikTok app.">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/png" href="favicon-192.png" sizes="192x192">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="index.html">
+        <img src="avatar.png" width="64" height="64" alt="Buried Bit logo">
+        <span>
+          <span class="brand-name">Buried Bit</span>
+          <span class="brand-tag">Internet stories and systems</span>
+        </span>
+      </a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </header>
+
+    <main class="legal">
+      <h1>Authorization received</h1>
+      <p id="status" class="lead">Authorization received, you can close this window.</p>
+      <div class="codebox">
+        <div><span class="k">code</span> = <span class="v" id="code-value">(none)</span></div>
+        <div style="margin-top:10px"><span class="k">state</span> = <span class="v" id="state-value">(none)</span></div>
+      </div>
+      <p class="meta">This page only displays the <code>code</code> and <code>state</code> values returned by TikTok. It does not store them or show any secrets.</p>
+    </main>
+
+    <footer>
+      <span>© 2026 Buried Bit</span>
+      <span>
+        <a href="privacy.html">Privacy Policy</a> ·
+        <a href="terms.html">Terms of Service</a> ·
+        <a href="mailto:lupinako@gmail.com">lupinako@gmail.com</a>
+      </span>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var code = params.get("code");
+      var state = params.get("state");
+      var codeEl = document.getElementById("code-value");
+      var stateEl = document.getElementById("state-value");
+      if (code) codeEl.textContent = code;
+      if (state) stateEl.textContent = state;
+    })();
+  </script>
+</body>
+</html>
